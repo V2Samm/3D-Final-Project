@@ -9,8 +9,6 @@ public Transform groundCheck;
 [Header("Movement Settings")]
 [SerializeField] private float moveSpeed = 3f;
 [SerializeField] private float jumpForce = 5f;
-
-public bool isGrounded;
 private Rigidbody rb;
 // Input states
 private Vector2 moveInput;
@@ -26,10 +24,6 @@ private void Update()
     ReadInput();
     UpdateAnimatorParameters();
     UpdateJumpAnimation();
-    if (jumpPressed == false)
-    {
-        isGrounded = true;
-    }
 }
 private void FixedUpdate()
 {
@@ -55,6 +49,12 @@ private void ReadInput()
     {
     jumpPressed = true;
     }
+
+    if (Keyboard.current.leftShiftKey.isPressed)
+    {
+        moveSpeed = 5f;
+    }
+    else moveSpeed = 3f;
 }
 private void Move()
 {
@@ -66,7 +66,7 @@ private void Move()
 }
 private void Jump()
 {
-        if (jumpPressed && isGrounded)
+        if (jumpPressed)
     {
         // Reset vertical velocity for consistent jump height
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f,
@@ -75,7 +75,6 @@ private void Jump()
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         // Reset the input only after the physical jump has actually been executed
         jumpPressed = false;
-        isGrounded =  false;
     }
 }
 private void UpdateAnimatorParameters()
